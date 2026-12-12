@@ -1,0 +1,37 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { scroll-behavior: smooth; }
+html, body, #root { min-height: 100%; }
+body {
+  @apply bg-white font-sans text-neutral-900 antialiased;
+  font-feature-settings: 'ss01', 'cv11';
+}
+
+/* Soft peach → pink → lavender glow, like the reference hero */
+.hero-glow {
+  background:
+    radial-gradient(60% 70% at 18% 0%, rgba(255, 196, 160, .75), transparent 65%),
+    radial-gradient(55% 65% at 55% 0%, rgba(255, 182, 206, .55), transparent 65%),
+    radial-gradient(50% 60% at 92% 8%, rgba(206, 190, 255, .65), transparent 65%),
+    linear-gradient(180deg, #fff 0%, #fff 100%);
+}
+
+.card { @apply min-w-0 rounded-2xl border border-line bg-white shadow-card; }
+.eyebrow { @apply text-[12px] font-medium uppercase tracking-[.14em] text-neutral-500; }
+.h-section { @apply text-[22px] font-semibold tracking-[-0.02em] text-neutral-950 sm:text-2xl; }
+
+.btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition
+         disabled:cursor-not-allowed disabled:opacity-40
+         focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2;
+}
+.btn-dark    { @apply btn bg-neutral-950 text-white hover:bg-neutral-800; }
+.btn-brand   { @apply btn bg-brand-500 text-white hover:bg-brand-600; }
+.btn-outline { @apply btn border border-neutral-200 bg-white text-neutral-900 hover:border-neutral-400; }
+.btn-danger  { @apply btn border border-red-200 bg-white text-red-600 hover:bg-red-50; }
+
+.scroll-thin::-webkit-scrollbar { width: 8px; }
+.scroll-thin::-webkit-scrollbar-thumb { background: #e4e4e7; border-radius: 8px; }
+input[type=range] { accent-color: #0a0a0a; }

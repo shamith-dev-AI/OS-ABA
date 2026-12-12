@@ -1,0 +1,59 @@
+SMART RESTAURANT ORDER BUFFER MANAGEMENT SYSTEM
+Bounded-Buffer Producer-Consumer problem, in Python
+=====================================================
+
+HOW TO RUN (VS Code)
+--------------------
+1. Right-click the zip -> Extract All.
+2. VS Code -> File -> Open Folder -> pick the extracted folder.
+3. Open run.py and press the Run button at the top right.
+4. The dashboard opens in your browser. Click "Start simulation".
+5. To stop: click in the terminal and press Ctrl+C
+   (or use the square Stop button).
+
+Without VS Code: open a terminal in this folder and run
+    python run.py
+
+Needs: Python 3.9 or newer (https://www.python.org/downloads/,
+tick "Add Python to PATH"). Nothing else to install.
+
+Optional:
+    python run.py --test         also run the full stress + scenario tests first
+    python run.py --no-browser   start without opening a browser
+
+If the browser doesn't open, go to:  http://127.0.0.1:8080
+
+
+WHAT'S IN THIS FOLDER
+---------------------
+run.py                     One-click launcher: checks Python and the files,
+                           tests the engine, starts the server, opens the browser
+backend/
+  producer_consumer.py     The engine: buffer[5], empty = Semaphore(5),
+                           full = Semaphore(0), mutex = Lock(), 2 producer
+                           and 2 consumer threads
+  server.py                Web server + live event stream to the dashboard
+  test_scenarios.py        Automatic tests of demo Scenarios A-D
+static/                    The dashboard (ready to use)
+frontend/                  Dashboard source code (React). Only needed to
+                           change the design; requires Node.js
+docs/
+  Faculty Pitch.pdf
+  screenshots/             The dashboard in each demo scenario
+README.md                  Full documentation: architecture, algorithm,
+                           tests, API, demo scenarios
+
+
+DEMO SCENARIOS (use the "Scenarios" card on the dashboard)
+----------------------------------------------------------
+A  Normal operation  - add and collect orders; order 101 leaves first (FIFO)
+B  Buffer full       - add 6 orders; the 6th producer BLOCKS on empty.acquire()
+C  Buffer empty      - collect from an empty counter; the consumer BLOCKS on full.acquire()
+D  Concurrent        - auto mode, 2 producers + 2 consumers sharing the mutex
+
+
+IF SOMETHING GOES WRONG
+-----------------------
+"python is not recognized"  -> reinstall Python with "Add Python to PATH" ticked
+Red error in the terminal   -> run.py says what to do; screenshot it if unclear
+Page says "No engine"       -> the terminal running run.py was closed; run it again
